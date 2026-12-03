@@ -1,12 +1,13 @@
 local mod = "SUPER"
 
 local term = "kitty"
-local browser = "qutebrowser"
+local browser = "firefox"
 
 hl.bind(mod .. " + RETURN", hl.dsp.exec_cmd(term))
 hl.bind(mod .. " + W", hl.dsp.exec_cmd(browser))
 hl.bind(mod .. " + M", hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'"))
 hl.bind(mod .. " + Q", hl.dsp.window.close())
+hl.bind(mod .. " + SHIFT + S", hl.dsp.exec_cmd('g="$(slurp)" && grim -g "$g" - | wl-copy'))
 
 --- scrolling binds
 hl.bind(mod .. " + H", hl.dsp.layout(('focus l')))
@@ -53,8 +54,8 @@ for i = 1, 10 do
 end
 
 -- Example special workspace (scratchpad)
-hl.bind(mod .. " + S",         hl.dsp.workspace.toggle_special("magic"))
-hl.bind(mod .. " + SHIFT + S", hl.dsp.window.move({ workspace = "special:magic" }))
+-- hl.bind(mod .. " + S",         hl.dsp.workspace.toggle_special("magic"))
+-- hl.bind(mod .. " + SHIFT + S", hl.dsp.window.move({ workspace = "special:magic" }))
 
 -- ("m" instead of "e" so scrolling never jumps to the other monitor's workspaces)
 hl.bind(mod .. " + K", hl.dsp.focus({ workspace = "m+1" }))
