@@ -54,6 +54,10 @@ unzip
 wl-clipboard
 yazi
 zoxide
+github-cli
+cava
+ffmpeg
+yt-dlp
 
 # --- Text ---
 texlive-basic
